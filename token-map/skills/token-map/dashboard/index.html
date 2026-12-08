@@ -1,0 +1,466 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tm-hero { display: grid; gap: var(--cds-gap-sm); padding: var(--cds-pad-lg); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--o) 14%, var(--color-panel)), color-mix(in srgb, var(--t) 10%, var(--color-panel))); }
+.tm-kicker { margin: 0; font-size: var(--cds-font-size-caption); letter-spacing: .1em; text-transform: uppercase; color: var(--o); font-weight: var(--cds-font-weight-medium); }
+.tm-hero h1 { margin: 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); }
+.tm-lede { margin: 0; max-width: 70ch; color: var(--color-fg); }
+.tm-filters { display: flex; flex-wrap: wrap; gap: var(--cds-gap-sm); align-items: center; }
+.tm-filters label { display: flex; align-items: center; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-chips { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs); }
+.tm-chip, .tm-btn { font: inherit; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg);
+  border-radius: 999px; padding: 4px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.tm-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.tm-date { font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: 10px; padding: 4px 8px; min-height: 32px; color-scheme: light dark; }
+.tm-date:focus-visible { outline: 2px solid var(--o); outline-offset: 1px; }
+.tm-cmp { display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--color-border-line); cursor: pointer; }
+.tm-cmp:first-child { border-top: 0; } .tm-cmp > b { font-family: var(--disp); border-left: 4px solid var(--pc); padding-left: 8px; }
+.tm-cmp-bars { display: grid; gap: 4px; } .tm-cmp-line { display: flex; align-items: center; gap: 8px; } .tm-cmp-line span { height: 10px; border-radius: 99px; min-width: 2px; }
+.tm-cmp-line small { color: var(--color-fg-muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tm-chip[aria-pressed="true"] { border-color: var(--color-fg); background: color-mix(in srgb, var(--color-fg) 10%, var(--color-panel)); font-weight: var(--cds-font-weight-medium); }
+.tm-btn.is-on { background: var(--color-fg); color: var(--color-bg); border-color: var(--color-fg); }
+.tm-active { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0; }
+.tm-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--color-border-line); overflow-x: auto; }
+.tm-tab { font: inherit; background: none; border: 0; border-bottom: 2px solid transparent; padding: var(--cds-pad-sm) var(--cds-pad-md); color: var(--color-fg-muted); cursor: pointer; white-space: nowrap; }
+.tm-tab[aria-selected="true"] { color: var(--color-fg); border-bottom-color: var(--o); font-weight: var(--cds-font-weight-medium); }
+.tm-panel { display: grid; gap: var(--cds-gap-md); }
+.tm-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.tm-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; position: relative; }
+.tm-tile { border-top: 3px solid var(--accent, var(--o)); }
+.tm-tile-label { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-tile-num { margin: var(--cds-gap-xs) 0; font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; min-height: 1.2em; }
+.tm-tile-note { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-spark { height: 34px; margin-top: var(--cds-gap-xs); }
+.tm-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.tm h2 { margin: 0 0 2px; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.tm-sub { margin: 0 0 var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-chart { position: relative; min-height: 160px; }
+.tm-chart svg { display: block; width: 100%; overflow: visible; }
+.tm-chart text { font-size: var(--cds-font-size-caption); fill: var(--cds-text-secondary); font-family: var(--font-anthropic-sans); }
+.tm-chart .tm-strong { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.tm-chart .tm-halo { paint-order: stroke; stroke: var(--color-panel); stroke-width: 4px; stroke-linejoin: round; }
+.tm-chart .tm-click { cursor: pointer; }
+.tm-donut { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: var(--cds-gap-md); align-items: center; }
+@container (max-width: 360px) { .tm-donut { grid-template-columns: 1fr; } }
+.tm-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--cds-font-size-caption); }
+.tm-legend li { display: grid; grid-template-columns: 12px 1fr auto auto; gap: 8px; align-items: center; cursor: pointer; padding: 2px 4px; border-radius: 4px; }
+.tm-legend li:hover { background: color-mix(in srgb, var(--color-fg) 6%, transparent); }
+.tm-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.tm-legend b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.tm-legend em { font-style: normal; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: right; }
+.tm-seg { display: inline-flex; gap: 4px; margin-bottom: var(--cds-gap-sm); flex-wrap: wrap; }
+.tm-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover);
+  border-radius: var(--cds-radius); padding: 6px 10px; font-size: var(--cds-font-size-caption); line-height: 1.45; max-width: 260px; }
+.tm-tip b { font-weight: var(--cds-font-weight-medium); }
+.tm-msg { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-fix { display: grid; gap: var(--cds-gap-sm); }
+.tm-fix-item { display: grid; grid-template-columns: 34px 1fr; gap: var(--cds-gap-sm); padding: var(--cds-pad-md); border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); }
+.tm-fix-rank { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: var(--cds-font-weight-medium); }
+.tm-fix-item h3 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.tm-fix-item p { margin: 2px 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-fix-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); margin-top: 6px; overflow: hidden; }
+.tm-fix-bar span { display: block; height: 100%; border-radius: 3px; }
+.tm-tablewrap { overflow-x: auto; }
+.tm-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.tm-table th, .tm-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+.tm-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); cursor: pointer; user-select: none; }
+.tm-table .num { text-align: right; }
+.tm-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; color: #fff; margin-right: 3px; }
+.tm-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-sm); counter-reset: s; margin: 0; padding: 0; list-style: none; }
+.tm-steps li { counter-increment: s; padding: var(--cds-pad-md); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--t) 8%, var(--color-panel)); border: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); }
+.tm-steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--t); color: #fff; margin-right: 6px; font-weight: var(--cds-font-weight-medium); }
+.tm-steps b { font-weight: var(--cds-font-weight-medium); }
+.tm-chart, .tm-card { container-type: inline-size; }
+.tm-fixlist { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.tm-fixcard { border-top: 3px solid var(--accent, var(--o)); display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+.tm-fixcard h3 { margin: 0; font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); }
+.tm-fixtag { margin: 0; font-size: var(--cds-font-size-caption); color: var(--accent, var(--o)); font-weight: var(--cds-font-weight-medium); }
+.tm-fixtag b { font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.tm-fixwhy { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.tm-prompt { margin: var(--cds-gap-xs) 0 0; padding: var(--cds-pad-md); border-radius: var(--cds-radius); background: color-mix(in srgb, var(--color-fg) 5%, var(--color-panel));
+  border: 1px dashed var(--color-border-line); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto; flex: 1; user-select: all; }
+.tm-fixfoot { display: flex; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; margin-top: var(--cds-gap-xs); }
+.tm-fixfoot code { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-left: auto; }
+.tm-copied { font-size: var(--cds-font-size-caption); color: var(--t); font-weight: var(--cds-font-weight-medium); }
+@media print { .tm-panel[hidden] { display: grid !important; } .tm-tabs, .tm-filters { display: none; } .tm-panel { break-before: page; } }
+
+.tm { --o:#E8743B; --t:#2A9D8F; --p:#8E7CC3; --a:#E9B44C; --s:#8A96A3; --b:#4A90C2; --g:#1F9D6B; --r:#D64545; --blue:#1F4FB8;
+  --disp: "Alexandria","Segoe UI",system-ui,sans-serif; font-family: var(--font-anthropic-sans); color: var(--color-fg); display: grid; gap: 28px; }
+.tm h1, .tm h2, .tm h3 { font-family: var(--disp); letter-spacing: -.01em; }
+.tm-card { border-radius: 20px; }
+.tm-alert { border: 1px solid var(--a); background: color-mix(in srgb, var(--a) 14%, var(--color-panel)); border-radius: 16px; padding: 14px 18px; font-weight: 500; }
+.tm-alert p { margin: 0; } .tm-alert b { font-family: var(--disp); }
+.tm-hero2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; padding: 24px; border-radius: 24px; border: 1px solid var(--color-border-line);
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--o) 16%, var(--color-panel)), var(--color-panel) 55%), var(--color-panel); }
+.tm-hero2 h1 { margin: 6px 0 10px; font-size: clamp(28px, 4.4vw, 42px); font-weight: 700; line-height: 1.08; }
+.tm-hero2 .tm-lede { font-size: 17px; color: var(--color-fg-muted); }
+.tm-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.tm-pcard { text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 20px;
+  background: var(--color-panel); border: 1px solid var(--color-border-line); border-top: 5px solid var(--pc); transition: transform .15s, box-shadow .15s, opacity .15s; }
+.tm-pcard:hover { transform: translateY(-2px); box-shadow: 0 8px 24px color-mix(in srgb, var(--pc) 25%, transparent); }
+.tm-pcard:focus-visible { outline: 3px solid var(--pc); outline-offset: 2px; }
+.tm-pcard.is-sel { box-shadow: 0 0 0 2px var(--pc); } .tm-pcard.is-dim { opacity: .5; }
+.tm-pc-head { display: flex; align-items: center; gap: 8px; } .tm-pc-head h3 { margin: 0; font-size: 19px; font-weight: 700; flex: 1; }
+.tm-pc-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pc); display: inline-block; flex: none; }
+.tm-pc-what { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-height: 2.6em; }
+.tm-pc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.tm-pc-stats b { display: block; font-family: var(--disp); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tm-pc-stats small, .tm-pc-cap { color: var(--color-fg-muted); font-size: 12px; }
+.tm-meter { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); overflow: hidden; }
+.tm-meter span { display: block; height: 100%; background: var(--g); border-radius: 99px; }
+.tm-pill { font: 700 11px var(--disp); padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--color-fg) 8%, transparent); white-space: nowrap; }
+.tm-st-building { background: color-mix(in srgb, var(--g) 18%, transparent); color: var(--g); }
+.tm-st-teamled { background: color-mix(in srgb, var(--b) 18%, transparent); color: var(--b); }
+.tm-st-paused { background: color-mix(in srgb, var(--a) 22%, transparent); }
+.tm-struct { position: relative; padding: 16px 0; border-top: 1px solid var(--color-border-line); }
+.tm-struct:first-child { border-top: 0; padding-top: 0; }
+.tm-struct h3 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 18px; } .tm-struct h3 small { color: var(--color-fg-muted); font: 400 12px var(--font-anthropic-sans); }
+.tm-struct svg { display: block; width: 100%; } .tm-struct svg text { font-size: 12px; fill: var(--color-fg); font-family: var(--font-anthropic-sans); }
+.tm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-top: 10px; }
+.tm-facts div { padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--pc) 8%, var(--color-panel)); border: 1px solid var(--color-border-line); }
+.tm-facts small { display: block; font-size: 12px; color: var(--color-fg-muted); } .tm-facts b { font: 700 20px var(--disp); font-variant-numeric: tabular-nums; }
+.tm-lanes { margin: 10px 0 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); } .tm-lanes b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.tm-brow { display: grid; grid-template-columns: minmax(140px, 220px) 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--color-border-line); }
+.tm-brow:first-child { border-top: 0; }
+.tm-brow-l b { display: block; font-weight: var(--cds-font-weight-medium); font-size: 14px; } .tm-brow-l small { color: var(--color-fg-muted); font-size: 12px; }
+.tm-brow-bar { position: relative; height: 14px; border-radius: 99px; background: color-mix(in srgb, var(--color-fg) 6%, transparent); overflow: hidden; }
+.tm-brow-bar span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--pc); }
+.tm-brow-bar .tm-brow-w { background: repeating-linear-gradient(45deg, var(--r), var(--r) 3px, transparent 3px, transparent 6px); opacity: .7; }
+.tm-brow-n { font: 700 16px var(--disp); font-variant-numeric: tabular-nums; }
+.tm-key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--color-fg-muted); margin-top: 8px; } .tm-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+@media (max-width: 720px) { .tm-hero2 { grid-template-columns: 1fr; } .tm-brow { grid-template-columns: 1fr auto; } .tm-brow-bar { grid-column: 1 / -1; grid-row: 2; } }
+</style>
+
+<div class="tm">
+  <div class="tm-alert" id="alert" data-draw="alert" data-source="by_project">—</div>
+
+  <header class="tm-hero2" id="head">
+    <div>
+      <p class="tm-kicker">Token map · your projects, builders and API</p>
+      <h1 data-draw="hero-title" data-source="by_project">—</h1>
+      <p class="tm-lede" data-draw="lede">—</p>
+    </div>
+    <div class="tm-chart" data-draw="d-project" data-source="by_project"></div>
+  </header>
+
+  <section class="tm-filters" id="filters" aria-label="Filters">
+    <div class="tm-chips" role="group" aria-label="Source">
+      <button class="tm-chip tm-src" data-src="" aria-pressed="true">All sources</button>
+      <button class="tm-chip tm-src" data-src="api" aria-pressed="false"><i style="background:var(--o)"></i>API keys</button>
+      <button class="tm-chip tm-src" data-src="plan" aria-pressed="false"><i style="background:var(--b)"></i>Claude plan</button>
+    </div>
+    <label data-only="api">API <select class="dash-select" data-draw="f-provider" data-source="providers_all" aria-label="API provider"></select></label>
+    <label>Model <select class="dash-select" data-draw="f-model" data-source="models_all" aria-label="Model"></select></label>
+    <div class="tm-chips" role="group" aria-label="Date range">
+      <button class="tm-chip tm-range" data-range="" aria-pressed="true">All dates</button>
+      <button class="tm-chip tm-range" data-range="day" aria-pressed="false">Last day</button>
+      <button class="tm-chip tm-range" data-range="week" aria-pressed="false">Last week</button>
+      <button class="tm-chip tm-range" data-range="month" aria-pressed="false">Last month</button>
+    </div>
+    <label>From <input type="date" class="tm-date" data-draw="f-from" data-source="days_all" aria-label="From date"></label>
+    <label>To <input type="date" class="tm-date" data-draw="f-to" data-source="days_all" aria-label="To date"></label>
+    <div class="tm-chips" role="group" aria-label="Outcome">
+      <button class="tm-chip" data-status="" aria-pressed="true">All</button>
+      <button class="tm-chip" data-status="useful" aria-pressed="false"><i style="background:var(--t)"></i>Useful</button>
+      <button class="tm-chip" data-status="resent" aria-pressed="false"><i style="background:var(--o)"></i>Re-sent</button>
+      <button class="tm-chip" data-status="capped" aria-pressed="false"><i style="background:var(--a)"></i>Cut off</button>
+      <button class="tm-chip" data-status="duplicate" aria-pressed="false"><i style="background:var(--p)"></i>Repeats</button>
+      <button class="tm-chip" data-status="ping" aria-pressed="false"><i style="background:var(--s)"></i>Pings</button>
+    </div>
+    <label>Project <select class="dash-select" data-draw="f-project" data-source="projects" aria-label="Project"></select></label>
+    <button class="tm-btn" id="reset">Reset</button>
+  </section>
+  <p class="tm-active" data-draw="f-summary">—</p>
+
+  <nav class="tm-tabs" role="tablist" aria-label="Views">
+    <button class="tm-tab" role="tab" data-tab="overview" aria-selected="true">Projects</button>
+    <button class="tm-tab" role="tab" data-tab="api" data-only="api" aria-selected="false">Where the API went</button>
+    <button class="tm-tab" role="tab" data-tab="waste" data-only="api" aria-selected="false">Waste</button>
+    <button class="tm-tab" role="tab" data-tab="fixes" aria-selected="false">Fixes to copy</button>
+    <button class="tm-tab" role="tab" data-tab="time" data-only="api" aria-selected="false">Over time</button>
+    <button class="tm-tab" role="tab" data-tab="calls" data-only="api" aria-selected="false">Calls</button>
+    <button class="tm-tab" role="tab" data-tab="plan" data-only="plan" aria-selected="false">Claude plan</button>
+  </nav>
+
+  <section class="tm-panel" id="overview" role="tabpanel">
+    <div class="tm-tiles">
+      <div class="tm-card tm-tile" style="--accent:var(--b)" id="tile-total">
+        <p class="tm-tile-label">API tokens</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="t-tokens" data-source="totals" data-field="tokens" data-row="0">—</p>
+        <p class="tm-tile-note"><span data-draw="t-calls" data-source="totals" data-field="calls" data-row="0">—</span> calls · <span data-draw="t-days" data-source="totals" data-field="days" data-row="0">—</span> days</p>
+        <div class="tm-spark" data-draw="spark" data-source="by_day"></div>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--t)" id="tile-useful">
+        <p class="tm-tile-label">Useful work</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="t-usefulpct" data-source="totals" data-field="useful_pct" data-row="0">—</p>
+        <p class="tm-tile-note"><span data-draw="t-useful" data-source="totals" data-field="useful" data-row="0">—</span> tokens did new work</p>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--o)" id="tile-waste">
+        <p class="tm-tile-label">Wasted</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="t-waste" data-source="totals" data-field="waste" data-row="0">—</p>
+        <p class="tm-tile-note"><span data-draw="t-wastepct" data-source="totals" data-field="waste_pct" data-row="0">—</span> of all · re-sent, repeats, pings</p>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--a)" id="tile-capped">
+        <p class="tm-tile-label">At risk (cut off)</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="t-capped" data-source="totals" data-field="capped" data-row="0">—</p>
+        <p class="tm-tile-note"><span data-draw="t-cappedn" data-source="totals" data-field="capped_calls" data-row="0">—</span> answers hit their limit</p>
+      </div>
+    </div>
+
+    <div class="tm-card" id="projects-grid">
+      <h2>Your projects</h2>
+      <p class="tm-sub">Tap a project to filter the whole page and see its structure. Builders are your scheduled tasks. Agents are the subagents in each repo.</p>
+      <div class="tm-pgrid" data-draw="pcards" data-source="projects"></div>
+    </div>
+
+    <div class="tm-card" id="compare-sources" data-only="">
+      <h2>API keys vs Claude plan, by project</h2>
+      <p class="tm-sub">API tokens next to Claude-plan effective tokens. Tap a project to look at it alone.</p>
+      <div data-draw="compare" data-source="source_compare"></div>
+    </div>
+
+    <div class="tm-card" id="structure">
+      <h2>How each project is built</h2>
+      <p class="tm-sub">People and builders work through the repo's agents on its code parts. Orange builders run on your API key. Blue builders run on your Claude plan. Faded ones are switched off.</p>
+      <div data-draw="pdetail" data-source="projects proj_builders api_by_builder"></div>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="api" role="tabpanel" hidden>
+    <div class="tm-card" id="flow">
+      <h2>From your API key to each project</h2>
+      <p class="tm-sub">Then to what the tokens did. Tap a block to filter.</p>
+      <div class="tm-chart" data-draw="flow" data-source="flow" style="min-height:260px"></div>
+    </div>
+    <div class="tm-card" id="builders-api">
+      <h2>Which builder spent it</h2>
+      <p class="tm-sub">API tokens per builder. The striped part is waste: re-sent history, repeats and pings.</p>
+      <div data-draw="builder-bars" data-source="api_by_builder"></div>
+    </div>
+    <div class="tm-card" id="days-api">
+      <h2>API spend per day, by project</h2>
+      <p class="tm-sub">Tap a bar to look at one project.</p>
+      <div class="tm-chart" data-draw="stack-days" data-source="day_project" style="min-height:240px"></div>
+    </div>
+    <div class="tm-card" id="pieces-api">
+      <h2>Costliest pieces</h2>
+      <p class="tm-sub">Backlog pieces with the most API tokens, from the API lines each builder wrote in the repo's progress log.</p>
+      <div class="tm-tablewrap">
+        <table class="tm-table" data-source="top_pieces" data-row-key="piece">
+          <thead><tr><th data-field="piece">Piece</th><th data-field="project">Project</th><th data-field="builder">Builder</th><th class="num" data-field="runs">Runs</th><th class="num" data-field="calls">Calls</th><th class="num" data-field="tokens">Tokens</th></tr></thead>
+          <tbody data-draw="piece-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="waste" role="tabpanel" hidden>
+    <div class="tm-card" id="pie-outcome">
+      <h2>Where tokens went</h2>
+      <p class="tm-sub">Useful work vs waste. Tap a slice to filter.</p>
+      <div class="tm-chart" data-draw="d-outcome" data-source="outcome"></div>
+    </div>
+    <div class="tm-card" id="fix-first">
+      <h2>Fix these first</h2>
+      <p class="tm-sub">Ranked by tokens. Each one comes with its fix.</p>
+      <div class="tm-fix" data-draw="fixes" data-source="outcome"></div>
+    </div>
+    <div class="tm-card" id="scatter">
+      <h2>Every call: sent vs received</h2>
+      <p class="tm-sub">Each dot is one call, coloured by outcome. Dots far right re-send big history. Dots on a flat top line hit their output limit.</p>
+      <div class="tm-chart" data-draw="scatter" data-source="filtered" style="min-height:300px"></div>
+    </div>
+    <div class="tm-card" id="how-waste">
+      <h2>How waste happens</h2>
+      <ol class="tm-steps">
+        <li><b>You send a task.</b> The model reads your prompt plus any history.</li>
+        <li><b>History grows.</b> Each follow-up re-sends earlier input and output.</li>
+        <li><b>Answer hits the limit.</b> Long files stop at max tokens.</li>
+        <li><b>You run it again.</b> The whole input is paid for a second time.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="fixes" role="tabpanel" hidden>
+    <div class="tm-card tm-fixes-intro" id="fixes-intro">
+      <h2>Copy a fix into Claude</h2>
+      <p class="tm-sub">Each card has a ready prompt. Tap Copy, paste it into a new Claude chat, and Claude does the work. With the Token Map plugin on, you can type the slash command instead. Code changes come back as a pull request for you to check. Nothing is merged for you.</p>
+    </div>
+    <div class="tm-card" id="fix-check">
+      <h2>Fix check</h2>
+      <p class="tm-sub">What is live, what is built but not installed yet, and the next step for each.</p>
+      <div class="tm-tablewrap">
+        <table class="tm-table" data-source="fixes" data-row-key="n">
+          <thead><tr><th data-field="n">#</th><th data-field="fix">Fix</th><th data-field="status">Status</th><th data-field="where">Where</th><th data-field="tests">Tests</th><th data-field="next">Next step</th></tr></thead>
+          <tbody data-draw="fix-status"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="tm-fixlist">
+      <article class="tm-card tm-fixcard" style="--accent:var(--a)" id="fix-capped">
+        <p class="tm-fixtag">Saves up to <b data-draw="fx-capped" data-source="outcome" data-field="tokens" data-where="status=capped">—</b> tokens at risk</p>
+        <h3>1. Stop cut-off answers</h3>
+        <p class="tm-fixwhy">Long answers stop at the output limit. Then the whole task often runs again.</p>
+        <pre class="tm-prompt">Fix my cut-off API answers. My API Looper extension (my fork of github.com/youssefjalloul-inova/api-looper) logs many calls whose output stops exactly at max_tokens (4,000, 8,000, 16,000 or 32,000). Please:
+1. Read the delegate_to_model code.
+2. When stop_reason is "max_tokens", continue automatically: send the original task plus only the last part of the answer, and ask the model to carry on. Stop after 3 continues.
+3. Join the parts into one answer, or one output_file.
+4. Write stop_reason to each usage.jsonl line as "stop".
+5. Raise the default max_tokens for the deep tier to 8192.
+Open a pull request with a short test. Don't merge it. Tell me in plain words what changed.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/fix-cutoff-answers</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--o)" id="fix-resent">
+        <p class="tm-fixtag">Saves about <b data-draw="fx-resent" data-source="outcome" data-field="tokens" data-where="status=resent">—</b> tokens</p>
+        <h3>2. Stop re-sending history</h3>
+        <p class="tm-fixwhy">Follow-up calls re-send the earlier input and answer in full.</p>
+        <pre class="tm-prompt">Cut re-sent history in my API calls. My Token Map shows API Looper calls that re-send the previous call's whole input. Please update my api-first skill with these rules:
+1. Every delegate call gets a short summary of earlier steps (under 300 words), never the full thread.
+2. Pass files with input_files instead of pasting their text.
+3. Use one fresh call per sub-task.
+4. Never paste a previous answer back in full. Quote only the part to change.
+Show me the skill change as a proposal so I can save it. Don't change anything else.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/fix-resent-history</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--b)" id="fix-tags">
+        <p class="tm-fixtag">Unlocks the project split</p>
+        <h3>3. Tag every call with a project</h3>
+        <p class="tm-fixwhy">Right now every API call shows as untagged.</p>
+        <pre class="tm-prompt">Add project tags to my API Looper (my fork of github.com/youssefjalloul-inova/api-looper). Please:
+1. Add an optional "project" field to delegate_to_model. Allowed values: sanad, play-2-win, occam, bldr, inova, starwake, ikraa, gus, other.
+2. Default it from the folder name of the first input file, else "untagged".
+3. Add project, cache_read, cache_write and stop to each usage.jsonl line. Keep the old fields.
+Open a pull request with a short test. Don't merge it. Tell me in plain words what changed.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/tag-projects</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--s)" id="fix-pings">
+        <p class="tm-fixtag">Removes <b data-draw="fx-ping" data-source="outcome" data-field="calls" data-where="status=ping">—</b> extra calls</p>
+        <h3>4. Cut test pings</h3>
+        <p class="tm-fixwhy">Tiny calls of about 18 tokens in and 4 out. They cost little but add many calls.</p>
+        <pre class="tm-prompt">Find and cut my API test pings. My API Looper usage log has many tiny calls (about 18 tokens in, 4 out). Please search my API Looper fork for the code that sends them, such as a key or health check. Change it so the check runs at most once per session, or uses a request that costs no tokens. Open a pull request. Don't merge it. Tell me in plain words what changed.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/cut-test-pings</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--p)" id="fix-repeats">
+        <p class="tm-fixtag">Saves about <b data-draw="fx-dup" data-source="outcome" data-field="tokens" data-where="status=duplicate">—</b> tokens</p>
+        <h3>5. Stop repeat calls</h3>
+        <p class="tm-fixwhy">The same request sent twice within two minutes.</p>
+        <pre class="tm-prompt">Stop repeat API calls. In my API Looper fork, add a small cache: if the same model gets the exact same prompt, system text and files within 10 minutes, return the saved answer instead of calling again. Add a "fresh: true" option to skip the cache. Open a pull request with a short test. Don't merge it. Tell me in plain words what changed.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/stop-repeat-calls</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--t)" id="fix-slim">
+        <p class="tm-fixtag">Claude app side</p>
+        <h3>6. Make Claude chats lighter</h3>
+        <p class="tm-fixwhy">Connectors, tools and skills load into every chat before you type a word.</p>
+        <pre class="tm-prompt">Make my Claude chats lighter. Look at what loads in this chat: connectors and their tools, skills and memory. Estimate the tokens each one adds. Then list the connectors I rarely need for my main work, and any skills that load in full instead of on demand. Give me a short list of what to switch off, with the tokens each one saves. Don't change any settings yourself.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/slim-claude-session</code></div>
+      </article>
+
+      <article class="tm-card tm-fixcard" style="--accent:var(--g)" id="fix-refresh">
+        <p class="tm-fixtag">Check your progress</p>
+        <h3>7. Refresh this dashboard</h3>
+        <p class="tm-fixwhy">Run it after the fixes land to see the waste drop.</p>
+        <pre class="tm-prompt">Token map: refresh my Token Map dashboard from my API Looper log, add an estimate for this chat, and tell me the top 3 fixes.</pre>
+        <div class="tm-fixfoot"><button class="tm-btn tm-copy">Copy prompt</button><span class="tm-copied" hidden>Copied</span><code>/token-map</code></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="time" role="tabpanel" hidden>
+    <div class="tm-card" id="line-daily">
+      <h2>Daily trend</h2>
+      <p class="tm-sub">Tap a day to look at it alone.</p>
+      <div class="tm-chart" data-draw="line" data-source="by_day" style="min-height:240px"></div>
+    </div>
+    <div class="tm-card" id="cumulative">
+      <h2>Running total</h2>
+      <p class="tm-sub">All tokens added up over time, with waste shaded.</p>
+      <div class="tm-chart" data-draw="cum" data-source="by_day" style="min-height:240px"></div>
+    </div>
+    <div class="tm-card" id="heatmap">
+      <h2>When you burn tokens</h2>
+      <p class="tm-sub">Weekday by hour, Sydney time. Darker means more tokens.</p>
+      <div class="tm-chart" data-draw="heat" data-source="heat" style="min-height:220px"></div>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="calls" role="tabpanel" hidden>
+    <div class="tm-card" id="top-calls">
+      <h2>Biggest 25 calls</h2>
+      <p class="tm-sub">Tap a column to sort. Filters above apply.</p>
+      <div class="tm-tablewrap">
+        <table class="tm-table" data-source="top_calls" data-row-key="call">
+          <thead><tr>
+            <th data-field="call" data-sort="call">#</th><th data-field="date" data-sort="date">Date</th><th data-field="time" data-sort="time">Time</th>
+            <th data-field="model" data-sort="model">Model</th><th class="num" data-field="input" data-sort="input">Sent</th>
+            <th class="num" data-field="output" data-sort="output">Received</th><th class="num" data-field="total" data-sort="total">Total</th><th data-field="outcome" data-sort="outcome">Outcome</th>
+          </tr></thead>
+          <tbody data-draw="toprows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="tm-panel" id="plan" role="tabpanel" hidden>
+    <div class="tm-tiles">
+      <div class="tm-card tm-tile" style="--accent:var(--b)" id="pt-tile-eff">
+        <p class="tm-tile-label">Claude plan, effective tokens</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="pt-eff" data-source="plan_totals" data-field="effective" data-row="0">—</p>
+        <p class="tm-tile-note"><span data-draw="pt-sessions" data-source="plan_totals" data-field="sessions" data-row="0">—</span> sessions · <span data-draw="pt-req" data-source="plan_totals" data-field="requests" data-row="0">—</span> requests</p>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--p)" id="pt-tile-per">
+        <p class="tm-tile-label">Per session</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="pt-per" data-source="plan_totals" data-field="per_session" data-row="0">—</p>
+        <p class="tm-tile-note">effective tokens on average</p>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--t)" id="pt-tile-read">
+        <p class="tm-tile-label">Context re-read</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="pt-read" data-source="plan_totals" data-field="cache_read" data-row="0">—</p>
+        <p class="tm-tile-note">cache-read tokens, billed at about a tenth</p>
+      </div>
+      <div class="tm-card tm-tile" style="--accent:var(--o)" id="pt-tile-out">
+        <p class="tm-tile-label">Written by Claude</p>
+        <p class="tm-tile-num dash-skeleton" data-draw="pt-out" data-source="plan_totals" data-field="output" data-row="0">—</p>
+        <p class="tm-tile-note">output tokens, billed at about five times</p>
+      </div>
+    </div>
+    <div class="tm-grid2">
+      <div class="tm-card" id="plan-by-part">
+        <h2>What fills each chat</h2>
+        <p class="tm-sub">Instructions, connectors, files and commands, the conversation, web research and subagents.</p>
+        <div class="tm-chart" data-draw="plan-parts" data-source="plan_parts"></div>
+      </div>
+      <div class="tm-card" id="plan-by-kind">
+        <h2>Which kind of token</h2>
+        <p class="tm-sub">Weighted the way the plan counts them: cache reads cheap, output dear.</p>
+        <div class="tm-chart" data-draw="plan-kinds" data-source="plan_kinds"></div>
+      </div>
+    </div>
+    <div class="tm-card" id="plan-by-surface">
+      <h2>Claude app, Cowork or Claude Code</h2>
+      <p class="tm-sub">Tap a slice to look at one surface.</p>
+      <div class="tm-chart" data-draw="plan-surface" data-source="plan_by_surface"></div>
+    </div>
+    <div class="tm-card" id="plan-sessions">
+      <h2>Measured sessions</h2>
+      <p class="tm-sub">Each refresh adds the chat it runs in. Claude Code sessions come from its logs on any computer you run it on. Cloud builders on the plan do not report their tokens, so they are not here.</p>
+      <div class="tm-tablewrap">
+        <table class="tm-table" data-source="plan_rows" data-row-key="session">
+          <thead><tr><th data-field="date">Date</th><th data-field="surface">Surface</th><th data-field="project">Project</th><th data-field="session">Session</th><th class="num" data-field="requests">Requests</th><th class="num" data-field="cache_read">Cache reads</th><th class="num" data-field="output">Output</th><th class="num" data-field="effective">Effective</th></tr></thead>
+          <tbody data-draw="plan-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="calcs.js"></script>
+<script src="charts.js"></script>
+<script src="ui.js"></script>
+<script src="projects.js"></script>
+<script src="plan.js"></script>

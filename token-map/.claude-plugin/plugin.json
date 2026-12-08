@@ -1,0 +1,20 @@
+{
+  "name": "token-map",
+  "version": "1.0.0",
+  "description": "See where your Claude tokens go: every API key (through API Looper) and your Claude plan (Claude app, Cowork, Claude Code), by project, builder and part of Claude. Find the waste and fix it, on an interactive dashboard.",
+  "author": {
+    "name": "Youssef Jalloul",
+    "url": "https://youssefjalloul.com"
+  },
+  "keywords": [
+    "tokens",
+    "usage",
+    "cost",
+    "claude",
+    "api-looper",
+    "dashboard",
+    "claude-code"
+  ],
+  "homepage": "https://github.com/youssefjalloul-inova/yj-open-tools/tree/main/token-map",
+  "license": "MIT"
+}

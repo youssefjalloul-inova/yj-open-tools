@@ -1,0 +1,20 @@
+{
+ "dashboard_slug": "",
+ "repos_root": "/home/claude",
+ "projects": {
+  "Example App": {
+   "repo": "your-org/example-app",
+   "dir": "example-app",
+   "what": "One line on what it is",
+   "people": "You"
+  }
+ },
+ "attribution": [
+  {
+   "from": "2026-01-01",
+   "to": "2026-01-07",
+   "project": "Example App",
+   "builder": "Example API builder"
+  }
+ ]
+}
